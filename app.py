@@ -12,13 +12,16 @@ def index():
     recommendations = []
     if request.method == "POST":
         # Get inputs from form
-        skills = request.form.get("skills")
+        skills = request.form.getlist("skills")  # Get multiple selected skills
         experience = request.form.get("experience")
         location = request.form.get("location")
 
+        # Convert skills list to comma-separated string
+        skills_str = ", ".join(skills) if skills else ""
+
         # Build a user profile dict
         user_profile = {
-            "skills": skills,
+            "skills": skills_str,
             "experience": experience,
             "location": location
         }
